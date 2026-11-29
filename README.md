@@ -134,4 +134,4 @@ README.md   laporan ini
 
 ## 7. Video Demo
 
-File video ada di `challege-demo.mp4`.
+File video ada di `demo.mp4`.
