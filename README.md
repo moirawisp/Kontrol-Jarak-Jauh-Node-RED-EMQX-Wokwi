@@ -56,11 +56,12 @@ Link proyek Wokwi: **https://wokwi.com/projects/481992455703539713**
 
 Screenshot Serial Monitor: 
 
-`<img width="798" height="378" alt="image" src="https://github.com/user-attachments/assets/35da3950-7d57-4f29-80bd-efc5ce44d4e1" />
+`<img width="1352" height="641" alt="wokwi Lv 1" src="https://github.com/user-attachments/assets/f98bb915-72f6-49b8-86ab-06b4f1af6916" />
 `
+
 Screenshot dashboard: 
 
-`<img width="809" height="381" alt="image" src="https://github.com/user-attachments/assets/0ea512e2-f759-4fd7-a53b-267cc74b227f" />
+`<img width="664" height="313" alt="dashboard lv 1" src="https://github.com/user-attachments/assets/ffd9c481-f6b4-4632-9987-d76554a39101" />
 `
 
 ### Level 2 (Menengah)
@@ -74,11 +75,12 @@ Link proyek Wokwi: **https://wokwi.com/projects/481993428695150593**
 
 Screenshot Serial Monitor: 
 
-`<img width="773" height="367" alt="image" src="https://github.com/user-attachments/assets/91d13696-9b89-4388-a004-842ecd4f56f7" />
+`<img width="1352" height="641" alt="wokwi lv 2" src="https://github.com/user-attachments/assets/ba3702f2-c442-431f-af9f-f66ca6cda6ca" />
 `
+
 Screenshot dashboard: 
 
-`<img width="769" height="394" alt="image" src="https://github.com/user-attachments/assets/6673d247-fd10-4774-8ab1-02c286cb6f58" />
+`<img width="828" height="424" alt="dashboard lv 2" src="https://github.com/user-attachments/assets/2c5ba2a6-a131-49a6-80d5-3b661a43e4cb" />
 `
 
 ### Level 3 (Lanjutan)
@@ -94,11 +96,12 @@ Link proyek Wokwi: **https://wokwi.com/projects/481994473641082881**
 
 Screenshot Serial Monitor: 
 
-`<img width="752" height="356" alt="image" src="https://github.com/user-attachments/assets/0454d9bb-b624-4648-9d4e-57bdd9729ab2" />
+`<img width="1349" height="639" alt="wokwi lv 3" src="https://github.com/user-attachments/assets/7d6ec2e8-93e6-4705-ae53-2a4068241a96" />
 `
+
 Screenshot dashboard: 
 
-`<img width="769" height="328" alt="image" src="https://github.com/user-attachments/assets/e55f735b-5fb8-4418-8dd8-5b4a65ba56f6" />
+`<img width="1030" height="439" alt="dashboard lv 3" src="https://github.com/user-attachments/assets/45357f0d-4a68-4f0e-ab8d-37590a852cac" />
 `
 
 ## 4. Kendala dan Solusi
