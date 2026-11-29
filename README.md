@@ -117,11 +117,11 @@ Screenshot dashboard:
 ## 5. Isi Repositori
 
 ```
-level1/   sketch.ino, diagram.json, libraries.txt, flow-level1.json
-level2/   sketch.ino, diagram.json, libraries.txt, flow-level2.json
-level3/   sketch.ino, diagram.json, libraries.txt, flow-level3.json
-screenshot/   bukti dashboard dan Serial Monitor tiap level
-video/demo.mp4   video demo (maksimal 2 menit)
+Level 1/   sketch.ino, diagram.json, libraries.txt, flow-level1.json
+Level 2/   sketch.ino, diagram.json, libraries.txt, flow-level2.json
+Level 3/   sketch.ino, diagram.json, libraries.txt, flow-level3.json
+Screenshot/   bukti dashboard dan Serial Monitor tiap level
+Video/demo.mp4   video demo (maksimal 2 menit)
 README.md   laporan ini
 ```
 
