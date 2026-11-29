@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Challenge Level 3",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 76.8, "left": -33.56, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -76.5, "left": -130.2, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 54, "left": 205.4, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 157.55, "left": 105.6, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -100, "left": 150, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": -150, "left": 280, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h0" ] ],
+    [ "esp:15", "dht1:SDA", "green", [ "h0" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h0" ] ],
+    [ "esp:2", "led1:A", "green", [ "h0" ] ],
+    [ "esp:GND.3", "r1:1", "black", [ "h0" ] ],
+    [ "r1:2", "led1:C", "green", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:4", "green", [ "v0" ] ],
+    [ "servo1:GND", "esp:GND.2", "black", [ "h0" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h0" ] ],
+    [ "servo1:PWM", "esp:13", "orange", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,417 @@
+[
+    {
+        "id": "tab_ch2",
+        "type": "tab",
+        "label": "Challenge Level 2",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "ch2_in_suhu",
+        "type": "mqtt in",
+        "z": "tab_ch2",
+        "name": "Suhu dari ESP32 (Wokwi)",
+        "topic": "iot/2410020174/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_ch2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 100,
+        "wires": [
+            [
+                "ch2_parse"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_parse",
+        "type": "function",
+        "z": "tab_ch2",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 100,
+        "wires": [
+            [
+                "ch2_gauge",
+                "ch2_cek_alarm"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_gauge",
+        "type": "ui_gauge",
+        "z": "tab_ch2",
+        "name": "Suhu",
+        "group": "grp_ch2_mon",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 690,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ch2_cek_alarm",
+        "type": "function",
+        "z": "tab_ch2",
+        "name": "Cek Alarm (> 35)",
+        "func": "// Logika alarm di Node-RED: suhu di atas 35 derajat Celsius\nvar suhu = msg.payload;\nvar BATAS = 35;\nvar sebelumnya = flow.get('alarmAktif') || false;\nvar over = suhu > BATAS;\nflow.set('alarmAktif', over);\n\n// Output 1: teks alarm di dashboard (merah saat alarm, hijau saat normal)\nvar m1 = over\n    ? {payload: 'ALARM! Suhu ' + suhu + ' °C melewati ' + BATAS + ' °C', color: 'red'}\n    : {payload: 'Normal (' + suhu + ' °C)', color: 'green'};\n\n// Output 2: notifikasi toast merah, hanya saat BARU melewati batas\nvar m2 = (over && !sebelumnya)\n    ? {payload: 'PERINGATAN! Suhu ' + suhu + ' °C melewati batas ' + BATAS + ' °C', topic: 'Alarm Suhu'}\n    : null;\n\nreturn [m1, m2];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 140,
+        "wires": [
+            [
+                "ch2_tpl_alarm"
+            ],
+            [
+                "ch2_toast"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_tpl_alarm",
+        "type": "ui_template",
+        "z": "tab_ch2",
+        "group": "grp_ch2_mon",
+        "name": "Teks Alarm",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "format": "<div ng-style=\"{'color': msg.color, 'font-weight': 'bold'}\">{{msg.payload}}</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 930,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ch2_toast",
+        "type": "ui_toast",
+        "z": "tab_ch2",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "#ff0000",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "Toast Alarm (merah)",
+        "x": 930,
+        "y": 170,
+        "wires": []
+    },
+    {
+        "id": "ch2_in_alarm",
+        "type": "mqtt in",
+        "z": "tab_ch2",
+        "name": "Alarm dari ESP32",
+        "topic": "iot/2410020174/alarm/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_ch2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 230,
+        "wires": [
+            [
+                "ch2_txt_alarm_esp"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_txt_alarm_esp",
+        "type": "ui_text",
+        "z": "tab_ch2",
+        "group": "grp_ch2_mon",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Alarm ESP32",
+        "label": "Alarm dari ESP32",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 450,
+        "y": 230,
+        "wires": []
+    },
+    {
+        "id": "ch2_switch",
+        "type": "ui_switch",
+        "z": "tab_ch2",
+        "name": "Switch LED",
+        "label": "LED (GPIO 2)",
+        "tooltip": "ON/OFF",
+        "group": "grp_ch2_kon",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410020174/aktuator/led",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 190,
+        "y": 320,
+        "wires": [
+            [
+                "ch2_out_led"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_out_led",
+        "type": "mqtt out",
+        "z": "tab_ch2",
+        "name": "Perintah LED",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx_ch2",
+        "x": 450,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "ch2_slider",
+        "type": "ui_slider",
+        "z": "tab_ch2",
+        "name": "Slider PWM",
+        "label": "PWM LED (0-255)",
+        "tooltip": "Geser untuk kecerahan",
+        "group": "grp_ch2_kon",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "outs": "end",
+        "topic": "iot/2410020174/aktuator/pwm",
+        "topicType": "str",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "className": "",
+        "x": 190,
+        "y": 380,
+        "wires": [
+            [
+                "ch2_out_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_out_pwm",
+        "type": "mqtt out",
+        "z": "tab_ch2",
+        "name": "Perintah PWM",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx_ch2",
+        "x": 450,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "ch2_in_sled",
+        "type": "mqtt in",
+        "z": "tab_ch2",
+        "name": "Status LED (feedback)",
+        "topic": "iot/2410020174/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_ch2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 450,
+        "wires": [
+            [
+                "ch2_txt_led"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_txt_led",
+        "type": "ui_text",
+        "z": "tab_ch2",
+        "group": "grp_ch2_kon",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 450,
+        "y": 450,
+        "wires": []
+    },
+    {
+        "id": "ch2_in_spwm",
+        "type": "mqtt in",
+        "z": "tab_ch2",
+        "name": "Status PWM (feedback)",
+        "topic": "iot/2410020174/status/pwm",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_ch2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 510,
+        "wires": [
+            [
+                "ch2_txt_pwm"
+            ]
+        ]
+    },
+    {
+        "id": "ch2_txt_pwm",
+        "type": "ui_text",
+        "z": "tab_ch2",
+        "group": "grp_ch2_kon",
+        "order": 4,
+        "width": "6",
+        "height": "1",
+        "name": "Status PWM",
+        "label": "Status PWM",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 450,
+        "y": 510,
+        "wires": []
+    },
+    {
+        "id": "broker_emqx_ch2",
+        "type": "mqtt-broker",
+        "name": "EMQX Publik L2",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "grp_ch2_mon",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "ui_tab_ch2",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "grp_ch2_kon",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "ui_tab_ch2",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_ch2",
+        "type": "ui_tab",
+        "name": "Challenge Level 2",
+        "icon": "dashboard",
+        "order": 4,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "31a7afd298041669",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

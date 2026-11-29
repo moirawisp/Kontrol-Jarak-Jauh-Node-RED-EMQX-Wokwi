@@ -1,0 +1,224 @@
+[
+    {
+        "id": "tab_ch1",
+        "type": "tab",
+        "label": "Challenge Level 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "ch1_in_suhu",
+        "type": "mqtt in",
+        "z": "tab_ch1",
+        "name": "Suhu dari ESP32 (Wokwi)",
+        "topic": "iot/2410020174/sensor/suhu",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_ch",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 100,
+        "wires": [
+            [
+                "ch1_parse"
+            ]
+        ]
+    },
+    {
+        "id": "ch1_parse",
+        "type": "function",
+        "z": "tab_ch1",
+        "name": "Parse Float",
+        "func": "msg.payload = parseFloat(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 100,
+        "wires": [
+            [
+                "ch1_gauge"
+            ]
+        ]
+    },
+    {
+        "id": "ch1_gauge",
+        "type": "ui_gauge",
+        "z": "tab_ch1",
+        "name": "Suhu",
+        "group": "grp_ch1_mon",
+        "order": 1,
+        "width": "6",
+        "height": "4",
+        "gtype": "gage",
+        "title": "Suhu (°C)",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "30",
+        "seg2": "35",
+        "diff": false,
+        "className": "",
+        "x": 670,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ch1_switch",
+        "type": "ui_switch",
+        "z": "tab_ch1",
+        "name": "Switch LED",
+        "label": "LED (GPIO 2)",
+        "tooltip": "ON/OFF",
+        "group": "grp_ch1_kon",
+        "order": 1,
+        "width": "6",
+        "height": "1",
+        "passthru": false,
+        "decouple": "false",
+        "topic": "iot/2410020174/aktuator/led",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "className": "",
+        "x": 190,
+        "y": 200,
+        "wires": [
+            [
+                "ch1_out_led"
+            ]
+        ]
+    },
+    {
+        "id": "ch1_out_led",
+        "type": "mqtt out",
+        "z": "tab_ch1",
+        "name": "Perintah LED",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_emqx_ch",
+        "x": 430,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ch1_in_status",
+        "type": "mqtt in",
+        "z": "tab_ch1",
+        "name": "Status LED (feedback)",
+        "topic": "iot/2410020174/status/led",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "broker_emqx_ch",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 300,
+        "wires": [
+            [
+                "ch1_text"
+            ]
+        ]
+    },
+    {
+        "id": "ch1_text",
+        "type": "ui_text",
+        "z": "tab_ch1",
+        "group": "grp_ch1_kon",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "Status LED",
+        "label": "Status LED",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 430,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "broker_emqx_ch",
+        "type": "mqtt-broker",
+        "name": "EMQX Publik",
+        "broker": "broker.emqx.io",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "grp_ch1_mon",
+        "type": "ui_group",
+        "name": "Monitoring",
+        "tab": "ui_tab_ch1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "grp_ch1_kon",
+        "type": "ui_group",
+        "name": "Kontrol",
+        "tab": "ui_tab_ch1",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_tab_ch1",
+        "type": "ui_tab",
+        "name": "Challenge Level 1",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "c10455b5be55477e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
